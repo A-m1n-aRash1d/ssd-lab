@@ -1,0 +1,1553 @@
+{
+  "version": "2.6.2",
+  "summary": {
+    "title": "Library Management Portal",
+    "owner": "Iram shehzadi ",
+    "description": "Threat model of the Secure Library Management Portal (students search books and see their own loans and fines; librarians issue and return; admin manages accounts). Trust boundaries: TB1 Internet/Browser, TB2 Application server, TB3 Data zone. Attack surfaces: A1 login form; A2 search box (q); A3 object ids in URLs (/fines/<id>, /issued/<id>); A4 /admin and librarian endpoints; A5 session cookie; A6 SQL statements built by the app; A7 database file and backups; A8 audit log; A9 error pages and debug console; A10 third-party dependencies and the GitHub repository.",
+    "id": 0
+  },
+  "detail": {
+    "contributors": [
+      {
+        "name": "amina"
+      },
+      {
+        "name": "salika"
+      }
+    ],
+    "diagrams": [
+      {
+        "id": 0,
+        "title": "Library DFD",
+        "diagramType": "STRIDE",
+        "placeholder": "New STRIDE diagram description",
+        "thumbnail": "./public/content/images/thumbnail.stride.jpg",
+        "version": "2.6.2",
+        "cells": [
+          {
+            "position": {
+              "x": 20,
+              "y": 20
+            },
+            "size": {
+              "width": 240,
+              "height": 540
+            },
+            "attrs": {
+              "label": {
+                "text": "TB1: Internet / Browser zone"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "468f9db3-448b-413e-93e8-75e0e3297a37",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "TB1: Internet / Browser zone",
+              "description": "Untrusted zone (Internet / Browser). Everything that comes from here is hostile until validated: form fields, URL ids, query strings, cookies and headers.\nAttack surfaces: login form (/), search box (/search?q=), object ids in URLs (/fines/<id>, /issued/<id>), session cookie.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "containedElements": [
+                "c6b1a6a4-561a-4cac-a05c-cafadd814dd2",
+                "3638203b-8678-48ba-be07-5236b8ce2695",
+                "16ad4b24-5747-4eee-89ab-d0a825ae0948"
+              ],
+              "crossingFlows": [
+                "cf068a71-0743-4a44-80f8-38b8347d5e24",
+                "c98cd130-3bfb-4f59-a4ba-51988c66e29d",
+                "db2689e7-372f-4023-a7e4-215da2958ff9",
+                "7f198803-a924-47cf-8e5e-b1ddffe1754f"
+              ],
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 300,
+              "y": 20
+            },
+            "size": {
+              "width": 340,
+              "height": 540
+            },
+            "attrs": {
+              "label": {
+                "text": "TB2: Application server zone"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "c79b3eec-77bc-4962-8349-1796b8b98df5",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "TB2: Application server zone",
+              "description": "Application server zone (Flask + policy.py). Trust is limited: the code must validate every input and check every request.\nAttack surfaces: all HTTP routes (/, /search, /issued/<id>, /fines/<id>, issue, return, /admin), session handling, error pages and debug console, third-party packages in requirements.txt.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "containedElements": [
+                "1f90323c-9ca6-4dea-959a-a6dda6a94dd9",
+                "754e9dde-5216-43b8-bcf1-6e976020ab97"
+              ],
+              "crossingFlows": [
+                "cf068a71-0743-4a44-80f8-38b8347d5e24",
+                "c98cd130-3bfb-4f59-a4ba-51988c66e29d",
+                "db2689e7-372f-4023-a7e4-215da2958ff9",
+                "7f198803-a924-47cf-8e5e-b1ddffe1754f",
+                "1987fd6d-4c7f-4065-bd6f-3ca761cf8177",
+                "f6a5132d-4456-4a6e-9b42-5be9802886ac",
+                "ba644695-ef6e-4848-af77-356f3aad5c97"
+              ],
+              "threats": []
+            },
+            "tools": {
+              "items": [
+                "boundary",
+                "button-remove",
+                "boundary",
+                "button-remove"
+              ],
+              "name": null
+            }
+          },
+          {
+            "position": {
+              "x": 680,
+              "y": 20
+            },
+            "size": {
+              "width": 260,
+              "height": 540
+            },
+            "attrs": {
+              "label": {
+                "text": "TB3: Data zone"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "zIndex": -1,
+            "id": "75c3aa28-0d45-4216-9b65-4ac24c2ad8b0",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "TB3: Data zone",
+              "description": "Data zone (SQLite database and audit log). Highest-value assets: user accounts, loans, fines, audit records.\nAttack surfaces: SQL text built by the app, the .db and log files on disk and their backups, file permissions.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "containedElements": [
+                "385c03e5-3bb9-4dfa-a492-79fd0ec3fde4",
+                "e2e77239-cde8-4934-9619-4b2cc8703049"
+              ],
+              "crossingFlows": [
+                "1987fd6d-4c7f-4065-bd6f-3ca761cf8177",
+                "f6a5132d-4456-4a6e-9b42-5be9802886ac",
+                "ba644695-ef6e-4848-af77-356f3aad5c97"
+              ],
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 60,
+              "y": 100
+            },
+            "size": {
+              "width": 160,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Student"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 5,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "58e0180f-5532-4195-9e06-65c56473f3d4"
+                },
+                {
+                  "group": "right",
+                  "id": "1e921ae5-2476-48e4-a745-7ebf5273c148"
+                },
+                {
+                  "group": "bottom",
+                  "id": "ce37ab06-4a39-4100-9cee-f7f1a6728b8f"
+                },
+                {
+                  "group": "left",
+                  "id": "62615524-8ec2-4ba8-87f1-bfdaf4186a84"
+                }
+              ]
+            },
+            "id": "c6b1a6a4-561a-4cac-a05c-cafadd814dd2",
+            "data": {
+              "name": "Student",
+              "description": "External low-privilege user (may also be a curious insider attacker).\nAttack surfaces: login form, search box, ids in /fines/<id> and /issued/<id>, own session cookie.",
+              "type": "tm.Actor",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 60,
+              "y": 290
+            },
+            "size": {
+              "width": 160,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Librarian"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 5,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "930dfd41-27cb-4966-bb73-f5c8110e1340"
+                },
+                {
+                  "group": "right",
+                  "id": "54494e71-9a3d-4878-8490-455b8e823880"
+                },
+                {
+                  "group": "bottom",
+                  "id": "408cb91a-6742-4633-955d-762a12619f27"
+                },
+                {
+                  "group": "left",
+                  "id": "709f987f-0cfb-4b73-bef2-43737606a81a"
+                }
+              ]
+            },
+            "id": "3638203b-8678-48ba-be07-5236b8ce2695",
+            "data": {
+              "name": "Librarian",
+              "description": "Staff user who issues and returns books.\nAttack surfaces: issue and return endpoints, own session cookie. Risks: stolen account, misuse of privilege, denying an action.",
+              "type": "tm.Actor",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 60,
+              "y": 470
+            },
+            "size": {
+              "width": 160,
+              "height": 70
+            },
+            "attrs": {
+              "text": {
+                "text": "Admin"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "zIndex": 5,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "ebbe679a-2342-4fff-99d0-5bf4fef7e37b"
+                },
+                {
+                  "group": "right",
+                  "id": "15e18eac-9f11-47c2-8e55-31ab79fd5b11"
+                },
+                {
+                  "group": "bottom",
+                  "id": "6c36f1c0-9dca-4d46-8d21-b7d377b07643"
+                },
+                {
+                  "group": "left",
+                  "id": "12585f57-3058-45ce-8810-21dd9efc67d7"
+                }
+              ]
+            },
+            "id": "16ad4b24-5747-4eee-89ab-d0a825ae0948",
+            "data": {
+              "name": "Admin",
+              "description": "Highest-privilege user who manages accounts.\nAttack surfaces: /admin account page, own session cookie. A stolen admin session means full takeover.",
+              "type": "tm.Actor",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 390,
+              "y": 160
+            },
+            "size": {
+              "width": 170,
+              "height": 110
+            },
+            "attrs": {
+              "text": {
+                "text": "P1: Web App\n (Flask)"
+              },
+              "body": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 5,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "1d4a89a3-56d1-4be9-9969-9ae172584eb4"
+                },
+                {
+                  "group": "right",
+                  "id": "ade60c42-d6db-409b-b570-fcf17c37ae29"
+                },
+                {
+                  "group": "bottom",
+                  "id": "f3646ec7-edba-4820-904c-da75eafec5ed"
+                },
+                {
+                  "group": "left",
+                  "id": "77bf0a78-7502-4480-b0ab-77287e571fd4"
+                }
+              ]
+            },
+            "id": "1f90323c-9ca6-4dea-959a-a6dda6a94dd9",
+            "data": {
+              "name": "P1: Web App\n (Flask)",
+              "description": "Flask web application (port 5000 vulnerable, 5001 secure).\nAttack surfaces: every route and request parameter, cookies, error pages, debug console when debug=True, third-party dependencies.",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "status": "Open",
+                  "severity": "Medium",
+                  "score": "5.3",
+                  "title": "Request flooding on login and search; debug mode leaks internals",
+                  "type": "Denial of service",
+                  "description": "Attack surface: the unauthenticated login form (/) and the search box (/search?q=) on the Flask web app (flow 1 and 4, crosses TB1 to TB2), and the error pages when debug=True.\nAttacker: any anonymous user or script.\nScenario: thousands of search or login requests per second, or very broad searches that return the whole book table, use up CPU and database time so students and librarians cannot use the portal. With debug=True, error pages also show source code and stack traces.\nImpact: portal unavailable; extra information for later attacks.\nPriority P2 (fix before release).\nRisk: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L = 5.3 (Medium).",
+                  "mitigation": "1. Rate limits with Flask-Limiter, for example 5 login attempts per minute per IP and 30 searches per minute.\n2. Limit search results (LIMIT 20) and paginate; set a maximum request size and timeouts.\n3. Secure default: app.run(debug=False) and run behind a production server (gunicorn) with a reverse proxy.\n4. Show a generic error page and keep the details only in the server log.\nResidual risk: large distributed attacks (DDoS) need network-level protection outside the application.",
+                  "modelType": "STRIDE",
+                  "id": "b1c57f1f-29fb-421e-8648-6e33a8a39d17",
+                  "number": 5
+                }
+              ],
+              "hasOpenThreats": true
+            }
+          },
+          {
+            "position": {
+              "x": 390,
+              "y": 400.00000000000006
+            },
+            "size": {
+              "width": 170,
+              "height": 130
+            },
+            "attrs": {
+              "text": {
+                "text": "P2: Auth and \nAccess\n Control (policy.py)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "zIndex": 5,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "edeefeb1-aaf6-47b2-a504-4413023122ef"
+                },
+                {
+                  "group": "right",
+                  "id": "7de64fe7-ce8d-41b2-9e92-1148a3042fcc"
+                },
+                {
+                  "group": "bottom",
+                  "id": "08bc669c-fb4c-47a0-a711-aae1e98bbbd9"
+                },
+                {
+                  "group": "left",
+                  "id": "15b2a8b9-3a47-4e75-9ce2-3bf024394822"
+                }
+              ]
+            },
+            "id": "754e9dde-5216-43b8-bcf1-6e976020ab97",
+            "data": {
+              "name": "P2: Auth and \nAccess\n Control (policy.py)",
+              "description": "Authentication and access control (login check, policy.py rules).\nAttack surfaces: any route that forgets to call the policy check, the role value stored in the session, logic flaws such as IDOR that scanners cannot see.",
+              "type": "tm.Process",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 720,
+              "y": 160
+            },
+            "size": {
+              "width": 180,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "DS1: Library DB (SQLite)"
+              },
+              "topLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "stroke": "#333333"
+              },
+              "bottomLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "stroke": "#333333"
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 5,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "27f6e8cb-c301-4e66-88e0-22a109d6b48c"
+                },
+                {
+                  "group": "right",
+                  "id": "18d75b53-774a-4631-af0f-6f5fbd983a43"
+                },
+                {
+                  "group": "bottom",
+                  "id": "b255f8d8-56ca-464f-abc5-0bd0db2666d4"
+                },
+                {
+                  "group": "left",
+                  "id": "e5820731-6927-4b31-9ff4-cdfd66f18f57"
+                }
+              ]
+            },
+            "id": "385c03e5-3bb9-4dfa-a492-79fd0ec3fde4",
+            "data": {
+              "name": "DS1: Library DB (SQLite)",
+              "description": "SQLite library database (users, books, issues, fines).\nAttack surfaces: SQL statements built by the app, the .db file and its backups, stored password hashes.",
+              "type": "tm.Store",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": {
+              "x": 720,
+              "y": 420
+            },
+            "size": {
+              "width": 180,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "DS2: Audit Log"
+              },
+              "topLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "stroke": "#333333"
+              },
+              "bottomLine": {
+                "strokeWidth": 1.5,
+                "strokeDasharray": null,
+                "stroke": "#333333"
+              }
+            },
+            "visible": true,
+            "shape": "store",
+            "zIndex": 5,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "dfb0a7ff-4a41-442c-872e-65e586db38ca"
+                },
+                {
+                  "group": "right",
+                  "id": "2a1060d2-a5d5-49cf-8d7b-02f5dcc20690"
+                },
+                {
+                  "group": "bottom",
+                  "id": "5c692a25-068f-42d7-b887-88db7f7755ea"
+                },
+                {
+                  "group": "left",
+                  "id": "a065d659-2b57-4e6d-9254-a6383d2be509"
+                }
+              ]
+            },
+            "id": "e2e77239-cde8-4934-9619-4b2cc8703049",
+            "data": {
+              "name": "DS2: Audit Log",
+              "description": "Audit log of librarian and admin actions.\nAttack surfaces: write access from the web app, log injection (newlines in input), editing or deleting the log file.",
+              "type": "tm.Store",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "1,4 Login and \nsearch requests",
+              "description": "Login and search requests from the browser over HTTPS.\nAttack surfaces: login form fields, search parameter q, session cookie. Crosses TB1 to TB2.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "HTTPS",
+              "threats": [
+                {
+                  "status": "Open",
+                  "severity": "High",
+                  "score": "9.1",
+                  "title": "Session forgery and credential spoofing (weak secret key, MD5 hashes)",
+                  "type": "Spoofing",
+                  "description": "Attack surface: the login form (POST /) and the signed session cookie that the browser sends with every request (crosses TB1 to TB2).\nAttacker: any anonymous internet user, or a student who has read the public GitHub repository.\nScenario: app.secret_key is hard-coded ('secret123'), so the attacker signs their own cookie with role=admin or role=librarian. Passwords are stored as unsalted MD5, so a leaked database is cracked in seconds and the passwords reused on other accounts.\nImpact: full impersonation of a student, librarian or admin; loss of confidentiality and integrity of all library data.\nLab reference: T5 (MD5 hashes), T6 (known secret key). Priority P1 (fix now).\nRisk: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N = 9.1 (High).",
+                  "mitigation": "1. Load the key from the environment: app.secret_key = os.environ.get('SECRET_KEY') or secrets.token_hex(32). Never commit it to GitHub.\n2. Store passwords with generate_password_hash() and verify with check_password_hash() (salted, slow hash).\n3. Call session.clear() at login to stop session fixation; set cookie flags HttpOnly and SameSite=Lax (and Secure once HTTPS is used).\n4. Slow down or lock login after 5 failed attempts (Flask-Limiter).\n5. Take the role only from the server-side session, never from a form field or URL.\nResidual risk: no MFA and no HTTPS in the lab setup.",
+                  "modelType": "STRIDE",
+                  "id": "e56cabca-86ba-48a8-927b-00242a629ce0",
+                  "number": 1
+                }
+              ],
+              "trustBoundaryIds": [
+                "468f9db3-448b-413e-93e8-75e0e3297a37",
+                "c79b3eec-77bc-4962-8349-1796b8b98df5"
+              ]
+            },
+            "labels": [
+              "1,4 Login and \nsearch requests"
+            ],
+            "id": "cf068a71-0743-4a44-80f8-38b8347d5e24",
+            "source": {
+              "cell": "c6b1a6a4-561a-4cac-a05c-cafadd814dd2"
+            },
+            "target": {
+              "cell": "1f90323c-9ca6-4dea-959a-a6dda6a94dd9"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null,
+                "strokeWidth": 1
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "8 Issue\n / return request",
+              "description": "Librarian issue and return requests over HTTPS.\nAttack surfaces: book id and student id parameters, session cookie. Crosses TB1 to TB2.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "HTTPS",
+              "threats": [],
+              "trustBoundaryIds": [
+                "468f9db3-448b-413e-93e8-75e0e3297a37",
+                "c79b3eec-77bc-4962-8349-1796b8b98df5"
+              ]
+            },
+            "labels": [
+              "8 Issue\n / return request"
+            ],
+            "id": "c98cd130-3bfb-4f59-a4ba-51988c66e29d",
+            "source": {
+              "cell": "3638203b-8678-48ba-be07-5236b8ce2695"
+            },
+            "target": {
+              "cell": "1f90323c-9ca6-4dea-959a-a6dda6a94dd9"
+            },
+            "vertices": [
+              {
+                "x": 310,
+                "y": 270
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "9 Create\n / disable account",
+              "description": "Admin create or disable account requests over HTTPS.\nAttack surfaces: /admin routes, account fields, session cookie. Crosses TB1 to TB2.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "HTTPS",
+              "threats": [
+                {
+                  "status": "Open",
+                  "severity": "High",
+                  "score": "8.8",
+                  "title": "Missing server-side role checks (student reaches admin and librarian functions)",
+                  "type": "Elevation of privilege",
+                  "description": "Attack surface: the /admin page and the librarian endpoints for issuing and returning books (flow 8 and 9, crosses TB1 to TB2), plus the Werkzeug debug console when debug=True.\nAttacker: a logged-in student.\nScenario: the route only checks that a session exists ('uid' in session), so a student types /admin or the issue URL and manages accounts or loans. With debug=True the interactive console can also run Python code on the server.\nImpact: account takeover, tampering with all loans and fines, possible server takeover.\nLab reference: T3 (student opens admin panel), T7 (debug console). Priority P1 (fix now).\nRisk: CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H = 8.8 (High).",
+                  "mitigation": "1. Role-based access control for student, librarian and admin, deny by default: can_open_admin(role) is True only for 'admin'; can_issue_book(role) only for 'librarian' and 'admin'; any unknown role returns False.\n2. Apply the check on every protected route through one decorator or function (complete mediation) and abort(403) on failure.\n3. Read the role only from the server-side session.\n4. Set debug=False so no debug console is exposed.\n5. Write unit, black box and white box tests for each role and keep 100% branch coverage on policy.py.\nResidual risk: a new route added later without the decorator; catch it with the tests and the Semgrep scan.",
+                  "modelType": "STRIDE",
+                  "id": "5d75316f-da75-4596-8aed-751715757461",
+                  "number": 6
+                }
+              ],
+              "trustBoundaryIds": [
+                "468f9db3-448b-413e-93e8-75e0e3297a37",
+                "c79b3eec-77bc-4962-8349-1796b8b98df5"
+              ]
+            },
+            "labels": [
+              "9 Create\n / disable account"
+            ],
+            "id": "db2689e7-372f-4023-a7e4-215da2958ff9",
+            "source": {
+              "cell": "16ad4b24-5747-4eee-89ab-d0a825ae0948"
+            },
+            "target": {
+              "cell": "1f90323c-9ca6-4dea-959a-a6dda6a94dd9"
+            },
+            "vertices": [
+              {
+                "x": 310,
+                "y": 350
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "7 Own issued\n books and fines",
+              "description": "Response with the student's own issued books and fines.\nAttack surfaces: object id in the URL (IDOR), data leaked in the response. Crosses TB2 to TB1.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "HTTPS",
+              "threats": [
+                {
+                  "status": "Open",
+                  "severity": "High",
+                  "score": "8.1",
+                  "title": "IDOR: student reads another student's issued books and fines",
+                  "type": "Information disclosure",
+                  "description": "Attack surface: object ids in the URL path, for example /fines/<id> and /issued/<id> (flow 7, crosses TB2 to TB1).\nAttacker: a logged-in student.\nScenario: the student changes /fines/1 to /fines/2. The server checks only that the user is logged in, not that the record belongs to them, so another student's fines and borrowing history are returned; where the same id is accepted by an update action (renew or pay), the record can also be changed. The admin page of the lab app additionally shows password hashes.\nImpact: privacy breach of every student; a scanner (SAST) does not detect this logic flaw.\nLab reference: T2 (IDOR) and T3 (hashes visible in /admin). Priority P1 (fix now).\nRisk: CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N = 8.1 (High).",
+                  "mitigation": "1. Central access rule in policy.py, deny by default: can_view_fines(user_id, role, owner_id) returns True only for the owner, a librarian or an admin.\n2. Check ownership on the server for every request (complete mediation) and return 403 when the rule fails.\n3. Take the current user from the session, never from a client-supplied user id.\n4. Defence in depth: use unpredictable ids (UUID) and never display password hashes on any page.\n5. Add black box tests: student requests another student's /fines/<id> and must receive 403; unit and white box tests cover every branch of the rule.\nResidual risk: none for this path once tests pass, but each new endpoint needs the same check.",
+                  "modelType": "STRIDE",
+                  "id": "979dcc90-d8a8-4ed5-a0fd-4ebc950a108c",
+                  "number": 4
+                }
+              ],
+              "trustBoundaryIds": [
+                "468f9db3-448b-413e-93e8-75e0e3297a37",
+                "c79b3eec-77bc-4962-8349-1796b8b98df5"
+              ]
+            },
+            "labels": [
+              "7 Own issued\n books and fines"
+            ],
+            "id": "7f198803-a924-47cf-8e5e-b1ddffe1754f",
+            "source": {
+              "cell": "1f90323c-9ca6-4dea-959a-a6dda6a94dd9"
+            },
+            "target": {
+              "cell": "c6b1a6a4-561a-4cac-a05c-cafadd814dd2"
+            },
+            "vertices": [
+              {
+                "x": 240,
+                "y": 230
+              },
+              {
+                "x": 240,
+                "y": 200
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null,
+                "strokeWidth": 1
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "2 Session\n role + action",
+              "description": "Session role and requested action sent to the access control check.\nAttack surface: role value taken from the session; must never come from the client.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "2 Session\n role + action"
+            ],
+            "id": "59ad4efe-b6ed-405f-97aa-586663834056",
+            "source": {
+              "cell": "1f90323c-9ca6-4dea-959a-a6dda6a94dd9"
+            },
+            "target": {
+              "cell": "754e9dde-5216-43b8-bcf1-6e976020ab97"
+            },
+            "vertices": [
+              {
+                "x": 420,
+                "y": 340
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null,
+                "strokeWidth": 1
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "3\n Allow / Deny",
+              "description": "Allow or deny decision returned to the web app.\nAttack surface: a route that ignores or skips the decision.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "3\n Allow / Deny"
+            ],
+            "id": "3db31e31-b2ce-4325-95ec-cbd6356a0951",
+            "source": {
+              "cell": "754e9dde-5216-43b8-bcf1-6e976020ab97"
+            },
+            "target": {
+              "cell": "1f90323c-9ca6-4dea-959a-a6dda6a94dd9"
+            },
+            "vertices": [
+              {
+                "x": 530,
+                "y": 340
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "5 SQL query\n (parameterized)",
+              "description": "SQL query from the web app to the database.\nAttack surface: query text that contains user input (SQL injection). Crosses TB2 to TB3.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "SQL",
+              "threats": [
+                {
+                  "status": "Open",
+                  "severity": "High",
+                  "score": "9.8",
+                  "title": "SQL injection and reflected XSS through user input",
+                  "type": "Tampering",
+                  "description": "Attack surface: the username and password fields of the login form and the q parameter of /search?q= (flows 1 and 4); the input reaches the database through flow 5 (crosses TB2 to TB3).\nAttacker: any anonymous user.\nScenario: SQL is built with f-strings, so the username admin'-- logs in without a password, and a UNION query can read or change books, issues and fines. The search text is printed back without escaping, so <script> or <h1> in q runs in the victim's browser and changes the page they see.\nImpact: authentication bypass, reading or modifying any library record, script execution in a librarian's or admin's session.\nLab reference: T1 (SQL injection), T4 (reflected XSS). Priority P1 (SQL injection) and P2 (XSS).\nRisk: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H = 9.8 (High).",
+                  "mitigation": "1. Parameterised queries only: query('SELECT id, username, role, password FROM users WHERE username=?', (user,)). No string formatting in SQL.\n2. Validate input: type, length and allow-list (book id must be int, search text max 100 characters).\n3. Escape all output with markupsafe.escape() and send Content-Security-Policy: default-src 'self' and X-Content-Type-Options: nosniff.\n4. The database account used by the app gets least privilege (search is read-only).\n5. Run the Semgrep rule ssd.sql-injection-fstring and CodeQL on every push to catch regressions.\nResidual risk: no CSRF token on forms.",
+                  "modelType": "STRIDE",
+                  "id": "e25c8ae4-6310-4142-a9f3-adcd921f2be4",
+                  "number": 2
+                }
+              ],
+              "trustBoundaryIds": [
+                "c79b3eec-77bc-4962-8349-1796b8b98df5",
+                "75c3aa28-0d45-4216-9b65-4ac24c2ad8b0"
+              ]
+            },
+            "labels": [
+              "5 SQL query\n (parameterized)"
+            ],
+            "id": "1987fd6d-4c7f-4065-bd6f-3ca761cf8177",
+            "source": {
+              "cell": "1f90323c-9ca6-4dea-959a-a6dda6a94dd9"
+            },
+            "target": {
+              "cell": "385c03e5-3bb9-4dfa-a492-79fd0ec3fde4"
+            },
+            "vertices": [
+              {
+                "x": 610,
+                "y": 200
+              },
+              {
+                "x": 640,
+                "y": 190
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null,
+                "strokeWidth": 1
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "6 Books, issues, fines",
+              "description": "Books, issues and fines returned from the database.\nAttack surface: returning too many rows or another user's rows. Crosses TB3 to TB2.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "c79b3eec-77bc-4962-8349-1796b8b98df5",
+                "75c3aa28-0d45-4216-9b65-4ac24c2ad8b0"
+              ]
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "6 Books, issues, fines"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "f6a5132d-4456-4a6e-9b42-5be9802886ac",
+            "source": {
+              "cell": "385c03e5-3bb9-4dfa-a492-79fd0ec3fde4"
+            },
+            "target": {
+              "cell": "1f90323c-9ca6-4dea-959a-a6dda6a94dd9"
+            },
+            "vertices": [
+              {
+                "x": 640,
+                "y": 230
+              },
+              {
+                "x": 620,
+                "y": 230
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "10 Audit events",
+              "description": "Audit events written by the web app.\nAttack surface: log injection and unauthorised change of the log. Crosses TB2 to TB3.",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "status": "Open",
+                  "severity": "Medium",
+                  "score": "4.3",
+                  "title": "No audit trail for issue, return and account actions",
+                  "type": "Repudiation",
+                  "description": "Attack surface: the librarian endpoints that issue and return books, the admin endpoints that create, disable or change accounts, and the audit log store DS2 (flow 10, crosses TB2 to TB3).\nAttacker: a malicious or careless librarian or admin (insider).\nScenario: the librarian marks a book as returned or waives a fine, or the admin disables an account, and later denies it. Because nothing is recorded (or the log file can be edited), nobody can prove who did it.\nImpact: unaccountable changes to fines and loans, no evidence for investigation.\nPriority P2 (fix before release).\nRisk: CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N = 4.3 (Medium).",
+                  "mitigation": "1. Write an audit_log record for every state-changing request: user id, role, action, target id, source IP, timestamp.\n2. Keep the log append-only: the app account has INSERT but no UPDATE or DELETE on audit_log; copy logs to a protected location.\n3. Strip newlines from logged values to prevent log injection, and never log passwords or session cookies.\n4. Review the log regularly and include log checks in the black box tests.\nResidual risk: an admin with direct database access can still alter the file; use off-box log storage in production.",
+                  "modelType": "STRIDE",
+                  "id": "54e6c146-6e49-4747-9e97-b7c1f85a196a",
+                  "number": 3
+                }
+              ],
+              "trustBoundaryIds": [
+                "c79b3eec-77bc-4962-8349-1796b8b98df5",
+                "75c3aa28-0d45-4216-9b65-4ac24c2ad8b0"
+              ]
+            },
+            "labels": [
+              {
+                "attrs": {
+                  "label": {
+                    "text": "10 Audit events"
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "id": "ba644695-ef6e-4848-af77-356f3aad5c97",
+            "source": {
+              "cell": "1f90323c-9ca6-4dea-959a-a6dda6a94dd9"
+            },
+            "target": {
+              "cell": "e2e77239-cde8-4934-9619-4b2cc8703049"
+            },
+            "vertices": []
+          }
+        ]
+      }
+    ],
+    "diagramTop": 1,
+    "reviewer": "Mam muniba",
+    "threatTop": 6
+  }
+}
