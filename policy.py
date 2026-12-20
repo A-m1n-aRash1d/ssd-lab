@@ -7,6 +7,9 @@ def can_view_result(user_id, role, owner_id):
     if role == "admin":
         return True
 
+    if role == "teacher":
+        return True
+
     if role == "student" and user_id == owner_id:
         return True
 

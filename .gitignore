@@ -5,3 +5,4 @@ shots/
 venv/
 .pytest_cache/
 .scannerwork/
+.vscode/
