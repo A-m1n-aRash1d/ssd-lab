@@ -2,3 +2,6 @@
 __pycache__/
 .coverage
 shots/
+venv/
+.pytest_cache/
+.scannerwork/
