@@ -5,4 +5,16 @@ shots/
 venv/
 .pytest_cache/
 .scannerwork/
+<<<<<<< HEAD
 .vscode/
+=======
+
+after_scan/
+before_scan/
+db_after/
+db_before/
+.scannerwork/
+venv/
+__pycache__/
+.pytest_cache/
+>>>>>>> 7528270 (Q4: Security scanning before and after fixing (Semgrep, SonarQube, CodeQL))
